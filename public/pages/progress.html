@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Progress — StrideLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/charts.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link">History</a>
+          <a href="/pages/progress.html" class="nav-link active">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link">Goals</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Weekly Progress</h1>
+          <p class="page-subtitle" id="weekRangeLabel">7-day activity breakdown from saved MongoDB records.</p>
+        </div>
+
+        <div class="date-range-picker">
+          <label for="weekEndDate">Week ending:</label>
+          <input type="date" id="weekEndDate" class="form-input" />
+        </div>
+      </div>
+
+      <div id="progressLoading" class="loading-state">Loading weekly analytics...</div>
+
+      <div id="progressEmpty" class="empty-state hidden">
+        <h3>No activity recorded for this 7-day window</h3>
+        <p>
+          Log a workout or record daily steps to see your weekly steps chart, workout duration chart, and summary table.
+        </p>
+        <a href="/pages/add-activity.html" class="btn btn-primary">Add Activity</a>
+      </div>
+
+      <div id="progressContent" class="hidden">
+        <section class="weekly-summary-grid" aria-label="Weekly totals">
+          <article class="stat-card">
+            <span class="stat-label">Total Steps</span>
+            <span class="stat-value" id="weekTotalSteps">0</span>
+            <span class="stat-note" id="weekAvgSteps">Avg 0 / day</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Total Workout Minutes</span>
+            <span class="stat-value" id="weekTotalMinutes">0 min</span>
+            <span class="stat-note" id="weekAvgMinutes">Avg 0 min / day</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Estimated Calories</span>
+            <span class="stat-value" id="weekTotalCalories">0 kcal</span>
+            <span class="stat-note" id="weekAvgCalories">Avg 0 kcal / day</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Workout Sessions</span>
+            <span class="stat-value" id="weekTotalSessions">0</span>
+            <span class="stat-note" id="weekActiveDays">0 active days</span>
+          </article>
+        </section>
+
+        <section class="charts-grid" aria-label="Weekly activity charts">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2 class="chart-title">Daily Steps</h2>
+              <p class="chart-subtitle">Saved daily step counts across the selected 7 days</p>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="stepsChart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2 class="chart-title">Workout Duration (Minutes)</h2>
+              <p class="chart-subtitle">Total logged exercise minutes per day</p>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="durationChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Daily Breakdown</h2>
+          <p class="card-subtitle">Days without recorded activity show 0 rather than estimated placeholders.</p>
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Steps</th>
+                  <th>Workout Minutes</th>
+                  <th>Est. Calories (kcal)</th>
+                  <th>Sessions</th>
+                </tr>
+              </thead>
+              <tbody id="weeklyTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/vendor/chart.umd.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/charts.js"></script>
+    <script src="/js/progress.js"></script>
+  </body>
+</html>

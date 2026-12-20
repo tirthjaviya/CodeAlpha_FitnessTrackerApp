@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StrideLog — Fitness Tracker</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link active">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link">History</a>
+          <a href="/pages/progress.html" class="nav-link">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link">Goals</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-bar">
+        <div>
+          <p class="hero-date" id="todayDateLabel">Today</p>
+          <h1 class="page-title" id="welcomeHeading">Welcome back</h1>
+          <p class="page-subtitle">
+            Track your daily steps, workouts, and user-entered calorie estimates in one place.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <a href="/pages/add-activity.html" class="btn btn-primary">Add Activity</a>
+          <a href="/pages/progress.html" class="btn btn-secondary">Weekly Progress</a>
+          <a href="/pages/goals.html" class="btn btn-secondary">Manage Goals</a>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Today's activity summary">
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Steps Today</span>
+          </div>
+          <span class="stat-value" id="statSteps">0</span>
+          <span class="stat-note" id="statStepsNote">Manual daily log</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Estimated Calories</span>
+          </div>
+          <span class="stat-value" id="statCalories">0 kcal</span>
+          <span class="stat-note">User-entered estimates</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Workout Minutes Today</span>
+          </div>
+          <span class="stat-value" id="statMinutes">0 min</span>
+          <span class="stat-note" id="statMinutesNote">Daily total</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Workouts Today</span>
+          </div>
+          <span class="stat-value" id="statWorkouts">0</span>
+          <span class="stat-note">Logged sessions</span>
+        </article>
+      </section>
+
+      <section class="dashboard-two-col">
+        <article class="card">
+          <div class="section-header">
+            <h2 class="section-title">Daily Goal Progress</h2>
+            <a href="/pages/goals.html" class="section-link">Edit goals</a>
+          </div>
+
+          <div class="goal-progress-list">
+            <div class="goal-progress-item">
+              <div class="goal-progress-meta">
+                <span class="goal-progress-title">Daily Steps Goal</span>
+                <span class="goal-progress-numbers" id="stepsGoalText">0 / 8,000 steps (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="stepsGoalBar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="goal-progress-item">
+              <div class="goal-progress-meta">
+                <span class="goal-progress-title">Daily Workout Minutes</span>
+                <span class="goal-progress-numbers" id="minutesGoalText">0 / 45 min (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="minutesGoalBar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="goal-progress-item">
+              <div class="goal-progress-meta">
+                <span class="goal-progress-title">Estimated Calories Goal</span>
+                <span class="goal-progress-numbers" id="caloriesGoalText">0 / 400 kcal (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="caloriesGoalBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <form id="quickStepsForm" class="quick-steps-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="quickStepsInput">Update Today's Steps</label>
+              <input
+                type="number"
+                id="quickStepsInput"
+                class="form-input"
+                min="0"
+                max="200000"
+                step="1"
+                placeholder="e.g., 6500"
+              />
+            </div>
+            <button type="submit" class="btn btn-secondary" id="quickStepsBtn">Save Steps</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-header">
+            <h2 class="section-title">7-Day Activity Overview</h2>
+            <a href="/pages/progress.html" class="section-link">Full charts</a>
+          </div>
+
+          <div class="weekly-mini-grid">
+            <div class="weekly-mini-box">
+              <span class="weekly-mini-value" id="weekMiniSteps">0</span>
+              <span class="weekly-mini-label">Weekly Steps</span>
+            </div>
+            <div class="weekly-mini-box">
+              <span class="weekly-mini-value" id="weekMiniMinutes">0 min</span>
+              <span class="weekly-mini-label">Workout Mins</span>
+            </div>
+            <div class="weekly-mini-box">
+              <span class="weekly-mini-value" id="weekMiniSessions">0</span>
+              <span class="weekly-mini-label">Sessions</span>
+            </div>
+          </div>
+
+          <div class="weekly-day-bars" id="weeklyDayBars" aria-label="7-day workout minutes overview"></div>
+        </article>
+      </section>
+
+      <section aria-labelledby="recentHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="recentHeading">Recent Workout History</h2>
+          <a href="/pages/history.html" class="section-link">View Activity History</a>
+        </div>
+
+        <div id="recentLoading" class="loading-state">Loading your activity data...</div>
+        <div id="recentList" class="activity-list hidden"></div>
+
+        <div id="dashboardEmpty" class="empty-state hidden">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3>Start tracking your fitness</h3>
+          <p>
+            You haven't logged any workouts yet. Record your first walk, run, or gym session—or enter today's steps above—to see live progress.
+          </p>
+          <a href="/pages/add-activity.html" class="btn btn-primary">Log Your First Activity</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

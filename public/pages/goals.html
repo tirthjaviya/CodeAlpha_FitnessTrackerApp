@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Goals — StrideLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link">History</a>
+          <a href="/pages/progress.html" class="nav-link">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link active">Goals</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Fitness Goals</h1>
+          <p class="page-subtitle">Set realistic daily targets and monitor today's completion.</p>
+        </div>
+      </div>
+
+      <section class="goals-progress-grid" aria-label="Today's progress toward goals">
+        <article class="goal-card">
+          <div class="goal-card-header">
+            <span class="goal-card-label">Daily Steps</span>
+            <span class="badge badge-accent" id="stepsPercentBadge">0%</span>
+          </div>
+          <div class="goal-card-numbers">
+            <span id="stepsActualVal">0</span>
+            <span class="goal-card-target" id="stepsTargetVal">/ 8,000 steps</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="goalStepsBar" style="width: 0%"></div>
+          </div>
+          <p class="goal-card-status" id="stepsStatusText">Loading...</p>
+        </article>
+
+        <article class="goal-card">
+          <div class="goal-card-header">
+            <span class="goal-card-label">Workout Minutes</span>
+            <span class="badge badge-accent" id="minutesPercentBadge">0%</span>
+          </div>
+          <div class="goal-card-numbers">
+            <span id="minutesActualVal">0</span>
+            <span class="goal-card-target" id="minutesTargetVal">/ 45 min</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="goalMinutesBar" style="width: 0%"></div>
+          </div>
+          <p class="goal-card-status" id="minutesStatusText">Loading...</p>
+        </article>
+
+        <article class="goal-card">
+          <div class="goal-card-header">
+            <span class="goal-card-label">Estimated Calories</span>
+            <span class="badge badge-accent" id="caloriesPercentBadge">0%</span>
+          </div>
+          <div class="goal-card-numbers">
+            <span id="caloriesActualVal">0</span>
+            <span class="goal-card-target" id="caloriesTargetVal">/ 400 kcal</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="goalCaloriesBar" style="width: 0%"></div>
+          </div>
+          <p class="goal-card-status" id="caloriesStatusText">Loading...</p>
+        </article>
+      </section>
+
+      <section class="card" style="max-width: 720px;">
+        <h2 class="card-title">Update Daily Targets</h2>
+        <p class="card-subtitle">
+          Progress percentage is calculated as (today's recorded value / daily goal) &times; 100.
+        </p>
+
+        <form id="goalsForm" class="form-stack" novalidate>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="stepsGoalInput">Daily Steps Goal</label>
+              <input type="number" id="stepsGoalInput" class="form-input" min="1" max="200000" required />
+              <span class="field-error" id="stepsGoalError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="minutesGoalInput">Workout Minutes Goal</label>
+              <input type="number" id="minutesGoalInput" class="form-input" min="1" max="1440" required />
+              <span class="field-error" id="minutesGoalError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="calorieGoalInput">Est. Calories Goal (kcal)</label>
+              <input type="number" id="calorieGoalInput" class="form-input" min="1" max="20000" required />
+              <span class="field-error" id="calorieGoalError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveGoalsBtn">Save Goals</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/goals.js"></script>
+  </body>
+</html>

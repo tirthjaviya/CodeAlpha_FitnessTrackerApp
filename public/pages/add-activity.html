@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Activity — StrideLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link active">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link">History</a>
+          <a href="/pages/progress.html" class="nav-link">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link">Goals</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container page-container-narrow">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="formPageTitle">Add Activity</h1>
+          <p class="page-subtitle" id="formPageSubtitle">
+            Manually record a workout session. Calories are stored as your personal estimate.
+          </p>
+        </div>
+      </div>
+
+      <div id="editLoading" class="loading-state hidden">Loading activity details...</div>
+
+      <div id="editNotFound" class="empty-state hidden">
+        <h3>Activity not found</h3>
+        <p>This workout record could not be found. It may have been deleted.</p>
+        <a href="/pages/history.html" class="btn btn-primary">Back to History</a>
+      </div>
+
+      <section class="card" id="activityFormCard">
+        <div class="helper-banner">
+          Note: StrideLog does not connect to wearable sensors. Enter your workout duration, estimated calories burned, and steps manually.
+        </div>
+
+        <form id="activityForm" class="form-stack" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="exerciseType">Exercise Type</label>
+              <select id="exerciseType" name="exerciseType" class="form-select" required>
+                <option value="Walking">Walking</option>
+                <option value="Running">Running</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Gym">Gym</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Swimming">Swimming</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-error" id="exerciseTypeError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="activityDate">Activity Date</label>
+              <input type="date" id="activityDate" name="activityDate" class="form-input" required />
+              <span class="field-error" id="activityDateError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="durationMinutes">Duration (minutes)</label>
+              <input
+                type="number"
+                id="durationMinutes"
+                name="durationMinutes"
+                class="form-input"
+                min="0"
+                max="1440"
+                step="1"
+                placeholder="e.g., 30"
+                required
+              />
+              <span class="field-error" id="durationError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="caloriesBurned">Estimated Calories (kcal)</label>
+              <input
+                type="number"
+                id="caloriesBurned"
+                name="caloriesBurned"
+                class="form-input"
+                min="0"
+                max="20000"
+                step="1"
+                placeholder="e.g., 220"
+                required
+              />
+              <span class="field-error" id="caloriesError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="stepsInput">
+                Steps <span class="form-label-optional">(if applicable)</span>
+              </label>
+              <input
+                type="number"
+                id="stepsInput"
+                name="steps"
+                class="form-input"
+                min="0"
+                max="200000"
+                step="1"
+                placeholder="e.g., 3500"
+              />
+              <span class="field-error" id="stepsError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="notesInput">
+              Notes <span class="form-label-optional">(optional)</span>
+            </label>
+            <textarea
+              id="notesInput"
+              name="notes"
+              class="form-textarea"
+              maxlength="500"
+              placeholder="e.g., Morning walk around the park, felt energetic."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a href="/pages/history.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary" id="saveActivityBtn">Save Activity</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/activity.js"></script>
+  </body>
+</html>

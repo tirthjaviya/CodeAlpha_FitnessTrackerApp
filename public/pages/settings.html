@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — StrideLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link">History</a>
+          <a href="/pages/progress.html" class="nav-link">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link">Goals</a>
+          <a href="/pages/settings.html" class="nav-link active">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container page-container-narrow">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Manage theme preference, goals, and saved fitness records.</p>
+        </div>
+      </div>
+
+      <div class="settings-stack">
+        <section class="card">
+          <h2 class="card-title">Appearance</h2>
+          <div class="settings-row">
+            <div>
+              <p class="settings-row-title">Theme</p>
+              <p class="settings-row-desc">Switch between light mode, dark mode, or your device setting.</p>
+            </div>
+            <div class="theme-options" role="group" aria-label="Theme preference">
+              <button type="button" class="theme-option" data-theme-choice="light">Light</button>
+              <button type="button" class="theme-option" data-theme-choice="dark">Dark</button>
+              <button type="button" class="theme-option" data-theme-choice="system">System</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Fitness Data</h2>
+
+          <div class="settings-row">
+            <div>
+              <p class="settings-row-title">Reset Fitness Goals</p>
+              <p class="settings-row-desc">
+                Restore default daily targets (8,000 steps, 45 workout minutes, 400 estimated kcal).
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="resetGoalsBtn">Reset Goals</button>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <p class="settings-row-title">Clear Activity History</p>
+              <p class="settings-row-desc">
+                Permanently delete all recorded workouts and daily step records from MongoDB.
+              </p>
+            </div>
+            <button type="button" class="btn btn-danger-soft" id="clearHistoryBtn">Clear History</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Application Information</h2>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-key">Application</span>
+              <span class="info-value">StrideLog (CodeAlpha_FitnessTrackerApp)</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Version</span>
+              <span class="info-value">1.0.0</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Stack</span>
+              <span class="info-value">HTML, CSS, Vanilla JS, Chart.js, Node.js, Express, MongoDB</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Logged Workouts</span>
+              <span class="info-value" id="settingsWorkoutCount">Loading...</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm action</h2>
+        <p class="modal-message" id="confirmModalMessage"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="modalConfirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/settings.js"></script>
+  </body>
+</html>

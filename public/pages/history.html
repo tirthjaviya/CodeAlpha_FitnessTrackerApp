@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activity History — StrideLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>StrideLog</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/add-activity.html" class="nav-link">Add Activity</a>
+          <a href="/pages/history.html" class="nav-link active">History</a>
+          <a href="/pages/progress.html" class="nav-link">Weekly Progress</a>
+          <a href="/pages/goals.html" class="nav-link">Goals</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Activity History</h1>
+          <p class="page-subtitle">Search, filter, inspect, edit, or delete your recorded workouts.</p>
+        </div>
+        <div class="header-actions">
+          <a href="/pages/add-activity.html" class="btn btn-primary">Add Activity</a>
+        </div>
+      </div>
+
+      <section class="toolbar" aria-label="Search and filter workouts">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="form-input"
+            placeholder="Search by exercise or notes..."
+            aria-label="Search activities"
+          />
+        </div>
+
+        <select id="typeFilter" class="form-select filter-select" aria-label="Filter by exercise type">
+          <option value="All">All Types</option>
+          <option value="Walking">Walking</option>
+          <option value="Running">Running</option>
+          <option value="Cycling">Cycling</option>
+          <option value="Gym">Gym</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Swimming">Swimming</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <select id="periodFilter" class="form-select filter-select" aria-label="Filter by time period">
+          <option value="all">All Time</option>
+          <option value="today">Today</option>
+          <option value="7d">Last 7 Days</option>
+          <option value="30d">Last 30 Days</option>
+        </select>
+
+        <input type="date" id="dateFilter" class="form-input filter-select" aria-label="Filter by specific date" />
+      </section>
+
+      <p class="list-meta" id="historyCount"></p>
+
+      <div id="historyLoading" class="loading-state">Loading activity history...</div>
+      <div id="historyList" class="activity-list hidden"></div>
+
+      <div id="historyEmpty" class="empty-state hidden">
+        <h3 id="emptyTitle">No activities recorded yet</h3>
+        <p id="emptyMessage">Log your first workout to start building your fitness history.</p>
+        <div id="emptyActions">
+          <a href="/pages/add-activity.html" class="btn btn-primary">Add Activity</a>
+        </div>
+      </div>
+
+      <div id="paginationBar" class="pagination-bar hidden">
+        <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn">Previous</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn">Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal">
+        <h2 class="modal-title" id="detailModalTitle">Activity Details</h2>
+        <div class="info-list" id="detailModalBody"></div>
+        <div class="modal-actions" style="margin-top: 20px;">
+          <button type="button" class="btn btn-secondary" id="closeDetailBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="deleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal">
+        <h2 class="modal-title" id="deleteModalTitle">Delete activity?</h2>
+        <p class="modal-message" id="deleteModalMessage">
+          This workout will be permanently removed and your daily/weekly totals will be recalculated.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/history.js"></script>
+  </body>
+</html>
